@@ -1,0 +1,2111 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="プログラミング言語とは何かを初心者向けに解説。言語の歴史、仕組み、主要言語の比較、コンパイラ、機械語、アセンブリまで学べます。">
+<title>プログラミング言語とは？ | 初心者向け解説</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #06b6d4;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --code: #111827;
+    --sidebar: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+        "Noto Sans JP",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+    line-height: 1.9;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ヘッダー */
+
+header {
+    height: 64px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: .02em;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* サイドバー */
+
+.sidebar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar);
+    padding: 25px 15px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+}
+
+.sidebar-title {
+    padding: 0 12px;
+    margin-bottom: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .12em;
+    color: var(--muted);
+}
+
+.sidebar a {
+    display: block;
+    padding: 9px 12px;
+    margin: 3px 0;
+    border-radius: 7px;
+    color: #475569;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    background: #eff6ff;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.sidebar a.active {
+    background: #dbeafe;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.sidebar .sub {
+    padding-left: 27px;
+    font-size: 12px;
+}
+
+/* メイン */
+
+main {
+    margin-left: var(--sidebar);
+    padding-top: 64px;
+}
+
+.hero {
+    padding: 85px 8%;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 20%, #3b82f6 0, transparent 32%),
+        linear-gradient(130deg, #101d40, #1e40af 75%, #2563eb);
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 5px 13px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: .1em;
+}
+
+.hero h1 {
+    max-width: 800px;
+    margin: 0;
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.4;
+    letter-spacing: -.03em;
+}
+
+.hero h1 span {
+    color: #93c5fd;
+}
+
+.hero p {
+    max-width: 700px;
+    margin-top: 22px;
+    color: #dbeafe;
+    font-size: 15px;
+}
+
+.hero-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.hero-info span {
+    padding: 6px 13px;
+    background: rgba(255,255,255,.12);
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.content {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 6% 100px;
+}
+
+/* 章 */
+
+.chapter {
+    margin-top: 65px;
+    scroll-margin-top: 85px;
+}
+
+.chapter-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border);
+}
+
+.chapter-number {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    background: var(--primary);
+    color: white;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.chapter-heading h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+h3 {
+    margin-top: 35px;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+h4 {
+    margin-bottom: 8px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+.lead {
+    color: #334155;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* カード */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.card {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.card h3, .card h4 {
+    margin-top: 0;
+}
+
+.card p {
+    margin-bottom: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.card-icon {
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+/* 強調 */
+
+.note {
+    padding: 19px 22px;
+    margin: 22px 0;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    border-radius: 5px;
+}
+
+.note strong {
+    color: var(--primary-dark);
+}
+
+.warning {
+    padding: 19px 22px;
+    margin: 22px 0;
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+    border-radius: 5px;
+}
+
+.point {
+    padding: 20px;
+    margin: 22px 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.point-title {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* コード */
+
+pre {
+    padding: 22px;
+    margin: 18px 0;
+    overflow-x: auto;
+    background: var(--code);
+    color: #e5e7eb;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: "Consolas", "Courier New", monospace;
+}
+
+p code, li code, td code {
+    padding: 2px 5px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    color: #1d4ed8;
+    font-size: .9em;
+}
+
+.code-label {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 図解 */
+
+.diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 25px 10px;
+    margin: 22px 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.diagram-box {
+    min-width: 130px;
+    padding: 15px 18px;
+    text-align: center;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.diagram-box small {
+    display: block;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.arrow {
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* テーブル */
+
+.table-wrap {
+    width: 100%;
+    margin: 20px 0;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: bold;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* 言語カード */
+
+.language-card {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 20px;
+    padding: 22px;
+    margin: 14px 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.language-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border-radius: 8px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.language-name small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.language-detail h3 {
+    margin: 0 0 7px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.tag {
+    padding: 3px 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* 比較 */
+
+.compare-box {
+    padding: 20px;
+    margin: 20px 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.compare-box h3 {
+    margin-top: 0;
+}
+
+/* リスト */
+
+ul, ol {
+    padding-left: 25px;
+}
+
+li {
+    margin: 6px 0;
+}
+
+/* まとめ */
+
+.summary {
+    padding: 25px;
+    margin-top: 30px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.summary h3 {
+    margin-top: 0;
+    color: var(--primary-dark);
+}
+
+/* コラム */
+
+.column {
+    padding: 30px;
+    margin-top: 35px;
+    background: #172554;
+    color: #e2e8f0;
+    border-radius: 14px;
+}
+
+.column .column-label {
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .15em;
+}
+
+.column h2 {
+    margin-top: 10px;
+    color: white;
+    font-size: 25px;
+}
+
+.column h3 {
+    color: #bfdbfe;
+}
+
+.column p {
+    color: #cbd5e1;
+}
+
+.column pre {
+    background: #0b1229;
+    border: 1px solid #334155;
+}
+
+.column .note {
+    background: #1e3a5f;
+    border-color: #60a5fa;
+    color: #dbeafe;
+}
+
+.column .note strong {
+    color: #93c5fd;
+}
+
+/* フッター */
+
+footer {
+    padding: 35px;
+    text-align: center;
+    background: #0f172a;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* レスポンシブ */
+
+.menu-button {
+    display: none;
+    padding: 7px 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    :root {
+        --sidebar: 0px;
+    }
+
+    .sidebar {
+        width: 260px;
+        transform: translateX(-100%);
+        transition: .25s;
+        z-index: 90;
+        box-shadow: 5px 0 20px rgba(0,0,0,.08);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .header-label {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 0 15px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .content {
+        padding: 20px 5% 70px;
+    }
+
+    .chapter-heading h2 {
+        font-size: 19px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .language-name {
+        padding: 10px;
+    }
+
+    .column {
+        padding: 20px;
+    }
+
+    .diagram {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="menu-button" id="menuButton">☰ 目次</button>
+    <a href="#" class="logo">PROGRAMMING <span>GUIDE</span></a>
+    <div class="header-label">プログラミング言語入門</div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-title">CONTENTS / 目次</div>
+    <a href="#intro">01. プログラミング言語とは</a>
+    <a href="#mechanism">02. プログラムが動く仕組み</a>
+    <a href="#history">03. プログラミング言語の歴史</a>
+    <a href="#classification">04. 言語の分類</a>
+    <a href="#comparison">05. 主要言語の比較</a>
+    <a href="#syntax">06. プログラムの基本構造</a>
+    <a href="#execution">07. 実行方式の違い</a>
+    <a href="#tools">08. ライブラリとフレームワーク</a>
+    <a href="#selection">09. 言語の選び方</a>
+    <a href="#summary">10. まとめ</a>
+    <a href="#machine">COLUMN. 機械語とアセンブリ</a>
+</nav>
+
+<main>
+
+<section class="hero">
+    <div class="hero-label">BEGINNER'S PROGRAMMING GUIDE</div>
+    <h1>プログラミング言語とは<span>何か？</span></h1>
+    <p>
+        コンピュータに命令を伝えるための言葉、プログラミング言語。
+        その基本的な仕組みから、代表的な言語の特徴、コンピュータが
+        プログラムを実行するまでの流れを学んでいきましょう。
+    </p>
+    <div class="hero-info">
+        <span>対象：プログラミング初学者</span>
+        <span>基礎知識不要</span>
+        <span>学習時間の目安：約30分</span>
+    </div>
+</section>
+
+<div class="content">
+
+<!-- 01 -->
+<section class="chapter" id="intro">
+    <div class="chapter-heading">
+        <div class="chapter-number">01</div>
+        <h2>プログラミング言語って何？</h2>
+    </div>
+
+    <p class="lead">
+        プログラミング言語とは、人間がコンピュータに対して
+        「何を、どのように実行してほしいか」を伝えるための言語です。
+    </p>
+
+    <p>
+        私たちは普段、日本語や英語を使って人間同士でコミュニケーションを取ります。
+        しかし、コンピュータは人間の言葉をそのまま理解できるわけではありません。
+        コンピュータが処理できる形式に変換する必要があります。
+    </p>
+
+    <p>
+        そこで登場するのがプログラミング言語です。
+        人間が理解しやすい一定のルールに従って命令を書き、
+        それをコンピュータが実行できる形に変換します。
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            人間
+            <small>やりたいことを考える</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            プログラム
+            <small>言語で命令を書く</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            コンピュータ
+            <small>命令を実行する</small>
+        </div>
+    </div>
+
+    <h3>身近なプログラムの例</h3>
+
+    <p>
+        私たちが普段使っているスマートフォンのアプリやWebサイト、
+        ゲーム、銀行のATMなど、さまざまなものがプログラムによって動いています。
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>スマートフォンアプリ</h3>
+            <p>画面の表示、ボタン操作、通信、データ保存などを制御します。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Webサイト</h3>
+            <p>ページの表示、検索、ログイン、商品購入などの機能を実現します。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3>ゲーム</h3>
+            <p>キャラクターの移動、敵の動作、当たり判定、ゲームのルールを処理します。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>AI・ロボット</h3>
+            <p>大量のデータの分析や、センサー情報に基づく機械の制御を行います。</p>
+        </div>
+    </div>
+
+    <h3>プログラムとプログラミング言語の違い</h3>
+
+    <p>
+        プログラミング言語とプログラムは、同じ意味ではありません。
+    </p>
+
+    <ul>
+        <li><strong>プログラミング言語：</strong>プログラムを書くためのルールや記法。</li>
+        <li><strong>プログラム：</strong>プログラミング言語を使って記述した命令の集まり。</li>
+    </ul>
+
+    <div class="note">
+        <strong>ポイント</strong><br>
+        プログラミング言語は「道具」、プログラムは「その道具を使って作ったもの」
+        と考えると分かりやすいでしょう。
+    </div>
+</section>
+
+<!-- 02 -->
+<section class="chapter" id="mechanism">
+    <div class="chapter-heading">
+        <div class="chapter-number">02</div>
+        <h2>プログラムが動く仕組み</h2>
+    </div>
+
+    <p class="lead">
+        プログラミング言語で書いた命令は、どのようにしてコンピュータで実行されるのでしょうか？
+    </p>
+
+    <h3>コンピュータは何を理解しているのか</h3>
+
+    <p>
+        コンピュータの内部では、データや命令が最終的に0と1の組み合わせとして扱われます。
+        このような2種類の値を使って情報を表現する方式を二進法といいます。
+    </p>
+
+    <p>
+        例えば、十進数の「5」は二進数では「101」と表せます。
+        コンピュータは電気信号の状態などを利用して、このような情報を処理しています。
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            0
+            <small>電気信号の一方の状態</small>
+        </div>
+        <div class="diagram-box">
+            1
+            <small>電気信号のもう一方の状態</small>
+        </div>
+        <div class="diagram-box">
+            010101...
+            <small>情報を表現するビット列</small>
+        </div>
+    </div>
+
+    <h3>人間が書いたプログラムはどうなる？</h3>
+
+    <p>
+        人間が書いたプログラムをコンピュータが実行するには、
+        コンピュータの命令として扱える形式にする必要があります。
+        その変換や実行を担うソフトウェアが存在します。
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            ソースコード
+            <small>人間が書いたプログラム</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            翻訳・実行
+            <small>コンパイラなど</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            機械語
+            <small>CPUが実行する命令</small>
+        </div>
+    </div>
+
+    <p>
+        例えば、次のようなプログラムを考えてみましょう。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>print("Hello, World!")</code></pre>
+
+    <p>
+        このプログラムは、画面に「Hello, World!」という文字を表示します。
+        しかし、コンピュータがこの文字列をそのまま命令として実行しているわけではありません。
+        Pythonの実行環境がプログラムを処理し、必要な機械語の命令を実行させています。
+    </p>
+
+    <div class="note">
+        <strong>重要</strong><br>
+        プログラミング言語によって、ソースコードから実行に至るまでの仕組みは異なります。
+        詳しくは第7章で解説します。
+    </div>
+</section>
+
+<!-- 03 -->
+<section class="chapter" id="history">
+    <div class="chapter-heading">
+        <div class="chapter-number">03</div>
+        <h2>プログラミング言語の歴史</h2>
+    </div>
+
+    <p class="lead">
+        プログラミング言語は、コンピュータの発展とともに進化してきました。
+    </p>
+
+    <p>
+        初期のコンピュータでは、人間が機械に近い形式で命令を与える必要がありました。
+        しかし、コンピュータが複雑になるにつれて、
+        より人間が理解しやすく、効率的に開発できる言語が求められるようになりました。
+    </p>
+
+    <h3>プログラミング言語の発展</h3>
+
+    <div class="point">
+        <div class="point-title">第1段階：機械語</div>
+        <p>
+            コンピュータが直接実行できる0と1の命令です。
+            機械ごとに命令の形式が異なり、人間が直接記述するのは非常に困難でした。
+        </p>
+    </div>
+
+    <div class="point">
+        <div class="point-title">第2段階：アセンブリ言語</div>
+        <p>
+            機械語の命令を、人間が理解しやすい短い記号で表現した言語です。
+            例えば、データを移動する命令をMOVと記述します。
+        </p>
+    </div>
+
+    <div class="point">
+        <div class="point-title">第3段階：高級言語の登場</div>
+        <p>
+            人間が理解しやすい文法を持つ言語が登場しました。
+            FORTRAN、COBOL、LISPなどが代表例です。
+        </p>
+    </div>
+
+    <div class="point">
+        <div class="point-title">第4段階：構造化・オブジェクト指向</div>
+        <p>
+            大規模なプログラムを整理して開発するための考え方が発展しました。
+            C、C++、Javaなどが広く使われるようになりました。
+        </p>
+    </div>
+
+    <div class="point">
+        <div class="point-title">第5段階：現代のプログラミング言語</div>
+        <p>
+            Web、スマートフォン、クラウド、AIなどの分野に対応するため、
+            Python、JavaScript、Go、Rust、Kotlinなど多様な言語が発展しています。
+        </p>
+    </div>
+
+    <h3>代表的な言語の登場年</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>言語</th>
+                    <th>登場年</th>
+                    <th>主な特徴</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>FORTRAN</td><td>1957年</td><td>科学技術計算</td></tr>
+                <tr><td>COBOL</td><td>1959年</td><td>事務処理・業務システム</td></tr>
+                <tr><td>LISP</td><td>1958年</td><td>記号処理・人工知能研究</td></tr>
+                <tr><td>C</td><td>1972年</td><td>システム開発</td></tr>
+                <tr><td>C++</td><td>1985年</td><td>高性能な汎用開発</td></tr>
+                <tr><td>Python</td><td>1991年</td><td>汎用・データ分析・AI</td></tr>
+                <tr><td>Java</td><td>1995年</td><td>業務システム・アプリ</td></tr>
+                <tr><td>JavaScript</td><td>1995年</td><td>Web開発</td></tr>
+                <tr><td>PHP</td><td>1995年</td><td>Webサーバー開発</td></tr>
+                <tr><td>C#</td><td>2000年</td><td>業務システム・ゲーム</td></tr>
+                <tr><td>Go</td><td>2009年</td><td>サーバー・クラウド</td></tr>
+                <tr><td>Rust</td><td>2010年</td><td>安全性と高性能</td></tr>
+                <tr><td>Kotlin</td><td>2011年</td><td>Android・サーバー</td></tr>
+                <tr><td>TypeScript</td><td>2012年</td><td>大規模Web開発</td></tr>
+                <tr><td>Swift</td><td>2014年</td><td>Apple製品向け開発</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        ※登場年は初公開・発表時期を基準とした目安です。
+    </p>
+
+    <div class="note">
+        <strong>歴史から分かること</strong><br>
+        新しい言語が登場したからといって、古い言語が使われなくなるわけではありません。
+        それぞれの言語には得意分野があり、現在でもCやCOBOLなどが重要なシステムで使われています。
+    </div>
+</section>
+
+<!-- 04 -->
+<section class="chapter" id="classification">
+    <div class="chapter-heading">
+        <div class="chapter-number">04</div>
+        <h2>プログラミング言語の分類</h2>
+    </div>
+
+    <p class="lead">
+        プログラミング言語は、命令の書き方やプログラムの設計思想によって分類できます。
+    </p>
+
+    <h3>高級言語と低級言語</h3>
+
+    <p>
+        プログラミング言語は、コンピュータの仕組みにどれほど近いかという観点から、
+        高級言語と低級言語に分けられることがあります。
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>高級言語</h3>
+            <p>
+                人間が理解しやすい文法を持つ言語です。
+                複雑な処理を少ないコードで表現できます。
+            </p>
+            <p><strong>例：</strong> Python、Java、JavaScript</p>
+        </div>
+        <div class="card">
+            <h3>低級言語</h3>
+            <p>
+                コンピュータのハードウェアに近い形式で命令を記述する言語です。
+                機械の動作を細かく制御できます。
+            </p>
+            <p><strong>例：</strong> 機械語、アセンブリ言語</p>
+        </div>
+    </div>
+
+    <div class="note">
+        「高級」「低級」は優劣を意味する言葉ではありません。
+        抽象化の程度、つまりコンピュータの仕組みをどれだけ隠しているかの違いです。
+    </div>
+
+    <h3>プログラミングパラダイム</h3>
+
+    <p>
+        プログラムをどのような考え方で設計するかを、
+        プログラミングパラダイムと呼びます。
+    </p>
+
+    <h4>① 手続き型プログラミング</h4>
+
+    <p>
+        処理を順番に並べ、上から順に実行していく考え方です。
+        条件分岐や繰り返しを組み合わせて処理を構築します。
+    </p>
+
+    <span class="code-label">C言語</span>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int sum = 0;
+
+    for (int i = 1; i &lt;= 5; i++) {
+        sum += i;
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}</code></pre>
+
+    <p>
+        このプログラムは、1から5までの数値を順番に足し合わせます。
+        このように、処理の手順を明示してプログラムを作ります。
+    </p>
+
+    <h4>② オブジェクト指向プログラミング</h4>
+
+    <p>
+        データと、それを操作する処理をまとめた「オブジェクト」を中心に
+        プログラムを設計する考え方です。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>class Character:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+    def attack(self):
+        print(self.name + "が攻撃した！")
+
+player = Character("勇者", 100)
+player.attack()</code></pre>
+
+    <p>
+        この例では、キャラクターの名前やHPと、攻撃する処理を
+        Characterというクラスにまとめています。
+    </p>
+
+    <h4>③ 関数型プログラミング</h4>
+
+    <p>
+        関数を中心にプログラムを構成する考え方です。
+        状態の変更や副作用を抑え、入力に対する出力を明確にすることを重視します。
+    </p>
+
+    <span class="code-label">JavaScript</span>
+    <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.map(n => n * 2);
+
+console.log(doubled);
+// [2, 4, 6, 8, 10]</code></pre>
+
+    <p>
+        map関数を利用して、配列の各要素を2倍にしています。
+    </p>
+
+    <div class="warning">
+        これらの分類は必ずしも排他的ではありません。
+        例えばC++やPython、JavaScriptなどは、複数のパラダイムを組み合わせて利用できます。
+    </div>
+</section>
+
+<!-- 05 -->
+<section class="chapter" id="comparison">
+    <div class="chapter-heading">
+        <div class="chapter-number">05</div>
+        <h2>主要なプログラミング言語の比較</h2>
+    </div>
+
+    <p class="lead">
+        プログラミング言語には、それぞれ得意な用途や特徴があります。
+        どの言語が優れているかではなく、何を作るかによって選択することが重要です。
+    </p>
+
+    <h3>主要言語の一覧</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>言語</th>
+                    <th>主な用途</th>
+                    <th>文法・特徴</th>
+                    <th>実行方式の代表例</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>C</strong></td>
+                    <td>OS、組み込み、制御</td>
+                    <td>ポインタ、手続き型</td>
+                    <td>コンパイル</td>
+                </tr>
+                <tr>
+                    <td><strong>C++</strong></td>
+                    <td>ゲーム、システム、計算</td>
+                    <td>クラス、テンプレート、ポインタ</td>
+                    <td>コンパイル</td>
+                </tr>
+                <tr>
+                    <td><strong>Python</strong></td>
+                    <td>AI、データ分析、自動化</td>
+                    <td>インデントによるブロック表現</td>
+                    <td>通常はバイトコードを経由して実行</td>
+                </tr>
+                <tr>
+                    <td><strong>Java</strong></td>
+                    <td>業務システム、サーバー</td>
+                    <td>静的型付け、クラス中心</td>
+                    <td>JVM上で実行</td>
+                </tr>
+                <tr>
+                    <td><strong>JavaScript</strong></td>
+                    <td>Web、サーバー</td>
+                    <td>動的型付け、柔軟な関数</td>
+                    <td>JavaScriptエンジン</td>
+                </tr>
+                <tr>
+                    <td><strong>TypeScript</strong></td>
+                    <td>大規模Web開発</td>
+                    <td>JavaScript + 静的型検査</td>
+                    <td>JavaScriptに変換</td>
+                </tr>
+                <tr>
+                    <td><strong>C#</strong></td>
+                    <td>業務システム、ゲーム</td>
+                    <td>静的型付け、オブジェクト指向</td>
+                    <td>.NETランタイム</td>
+                </tr>
+                <tr>
+                    <td><strong>Go</strong></td>
+                    <td>サーバー、クラウド</td>
+                    <td>簡潔な文法、並行処理</td>
+                    <td>コンパイル</td>
+                </tr>
+                <tr>
+                    <td><strong>Rust</strong></td>
+                    <td>システム、組み込み</td>
+                    <td>所有権、借用、厳格な型検査</td>
+                    <td>コンパイル</td>
+                </tr>
+                <tr>
+                    <td><strong>Ruby</strong></td>
+                    <td>Web、業務アプリ</td>
+                    <td>読みやすさ、柔軟な文法</td>
+                    <td>インタプリタ</td>
+                </tr>
+                <tr>
+                    <td><strong>PHP</strong></td>
+                    <td>Webサーバー</td>
+                    <td>HTMLとの連携、Web向け機能</td>
+                    <td>Zend Engineなど</td>
+                </tr>
+                <tr>
+                    <td><strong>Swift</strong></td>
+                    <td>iOS、macOS</td>
+                    <td>静的型付け、安全性重視</td>
+                    <td>主にコンパイル</td>
+                </tr>
+                <tr>
+                    <td><strong>Kotlin</strong></td>
+                    <td>Android、サーバー</td>
+                    <td>簡潔な文法、null安全</td>
+                    <td>主にJVM上で実行</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        ※実行方式は代表的な利用環境を示しています。
+        言語によっては複数の実装や実行方式が存在します。
+    </p>
+
+    <h3>各言語の特徴</h3>
+
+    <div class="language-card">
+        <div class="language-name">C<small>1972年</small></div>
+        <div class="language-detail">
+            <h3>コンピュータの仕組みに近い言語</h3>
+            <p>
+                OSや組み込みシステムなど、ハードウェアに近い分野で利用されます。
+                メモリやポインタを直接扱うことができ、実行性能や資源管理を重視する開発に向いています。
+            </p>
+            <div class="tags"><span class="tag">高速処理</span><span class="tag">組み込み</span><span class="tag">ポインタ</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">C++<small>1985年</small></div>
+        <div class="language-detail">
+            <h3>高性能な大規模ソフトウェア開発</h3>
+            <p>
+                C言語を発展させた言語で、オブジェクト指向やテンプレートなどの機能を持ちます。
+                ゲームエンジン、画像処理、金融システムなどで利用されています。
+            </p>
+            <div class="tags"><span class="tag">ゲーム開発</span><span class="tag">高性能</span><span class="tag">汎用</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Python<small>1991年</small></div>
+        <div class="language-detail">
+            <h3>読みやすく、幅広い用途に使える言語</h3>
+            <p>
+                シンプルな文法で記述でき、初学者にも人気があります。
+                AI、機械学習、データ分析、自動化など幅広い分野で利用されています。
+            </p>
+            <div class="tags"><span class="tag">AI・機械学習</span><span class="tag">データ分析</span><span class="tag">初心者向け</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Java<small>1995年</small></div>
+        <div class="language-detail">
+            <h3>大規模なシステム開発で活躍</h3>
+            <p>
+                JVMという実行環境を利用する言語です。
+                OSへの依存を抑えた実行環境を構築しやすく、
+                企業の業務システムやサーバーサイド開発で広く使われています。
+            </p>
+            <div class="tags"><span class="tag">業務システム</span><span class="tag">サーバー</span><span class="tag">静的型付け</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">JavaScript<small>1995年</small></div>
+        <div class="language-detail">
+            <h3>Webサイトに動きを与える言語</h3>
+            <p>
+                Webブラウザ上で動作する代表的なプログラミング言語です。
+                ボタン操作や画面の更新などを実現します。
+                Node.jsなどを利用すればサーバー側の開発も可能です。
+            </p>
+            <div class="tags"><span class="tag">Web開発</span><span class="tag">ブラウザ</span><span class="tag">フロントエンド</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">TypeScript<small>2012年</small></div>
+        <div class="language-detail">
+            <h3>JavaScriptに型の仕組みを追加</h3>
+            <p>
+                JavaScriptを拡張した言語です。
+                型を指定することで、開発中に間違いを発見しやすくなります。
+                大規模なWebアプリケーションの開発に適しています。
+            </p>
+            <div class="tags"><span class="tag">Web開発</span><span class="tag">静的型検査</span><span class="tag">JavaScript互換</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">C#<small>2000年</small></div>
+        <div class="language-detail">
+            <h3>アプリケーションからゲームまで</h3>
+            <p>
+                Microsoftが開発した言語です。
+                .NETを利用した業務システムやデスクトップアプリの開発に加え、
+                Unityを使ったゲーム開発でも広く利用されています。
+            </p>
+            <div class="tags"><span class="tag">Unity</span><span class="tag">業務システム</span><span class="tag">アプリ開発</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Go<small>2009年</small></div>
+        <div class="language-detail">
+            <h3>シンプルさと並行処理を重視</h3>
+            <p>
+                Googleで開発された言語です。
+                文法が比較的シンプルで、複数の処理を同時に進める並行処理の機能を備えています。
+                サーバーやクラウド関連の開発で利用されます。
+            </p>
+            <div class="tags"><span class="tag">クラウド</span><span class="tag">サーバー</span><span class="tag">並行処理</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Rust<small>2010年</small></div>
+        <div class="language-detail">
+            <h3>メモリ安全性と性能の両立</h3>
+            <p>
+                CやC++に近い性能を目指しながら、所有権や借用という仕組みで
+                メモリの安全性を高める言語です。
+                システム開発や組み込みなどで注目されています。
+            </p>
+            <div class="tags"><span class="tag">高速処理</span><span class="tag">メモリ安全性</span><span class="tag">システム開発</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Ruby<small>1995年</small></div>
+        <div class="language-detail">
+            <h3>人間にとっての書きやすさを重視</h3>
+            <p>
+                日本人のまつもとゆきひろ氏によって開発されました。
+                自然で読みやすい文法が特徴です。
+                WebフレームワークのRuby on Railsで知られています。
+            </p>
+            <div class="tags"><span class="tag">Web開発</span><span class="tag">Ruby on Rails</span><span class="tag">読みやすさ</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">PHP<small>1995年</small></div>
+        <div class="language-detail">
+            <h3>Webサーバー側の開発に特化した歴史</h3>
+            <p>
+                HTMLと組み合わせてWebページを生成できる言語です。
+                WordPressをはじめ、多くのWebサイトやWebサービスで利用されています。
+            </p>
+            <div class="tags"><span class="tag">Web開発</span><span class="tag">WordPress</span><span class="tag">サーバーサイド</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Swift<small>2014年</small></div>
+        <div class="language-detail">
+            <h3>Apple製品向けのアプリ開発</h3>
+            <p>
+                Appleが開発した言語です。
+                iPhone、iPad、Macなどのアプリ開発に利用されます。
+                安全性や読みやすさも重視されています。
+            </p>
+            <div class="tags"><span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">アプリ開発</span></div>
+        </div>
+    </div>
+
+    <div class="language-card">
+        <div class="language-name">Kotlin<small>2011年</small></div>
+        <div class="language-detail">
+            <h3>Androidアプリ開発の主要言語</h3>
+            <p>
+                Javaとの相互運用性を持ち、簡潔な文法やnull安全などが特徴です。
+                Androidアプリの開発を中心に、サーバーサイドでも利用されています。
+            </p>
+            <div class="tags"><span class="tag">Android</span><span class="tag">JVM</span><span class="tag">アプリ開発</span></div>
+        </div>
+    </div>
+
+    <h3>同じ処理を異なる言語で書いてみる</h3>
+
+    <p>
+        プログラミング言語の違いを理解するには、
+        同じ処理を複数の言語で書いてみると効果的です。
+        ここでは「1から5までの合計を求める」という処理を比較します。
+    </p>
+
+    <span class="code-label">C言語</span>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int sum = 0;
+
+    for (int i = 1; i &lt;= 5; i++) {
+        sum += i;
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}</code></pre>
+
+    <span class="code-label">Python</span>
+    <pre><code>sum_value = 0
+
+for i in range(1, 6):
+    sum_value += i
+
+print(sum_value)</code></pre>
+
+    <span class="code-label">JavaScript</span>
+    <pre><code>let sum = 0;
+
+for (let i = 1; i &lt;= 5; i++) {
+    sum += i;
+}
+
+console.log(sum);</code></pre>
+
+    <p>
+        いずれも出力は15です。
+        しかし、変数の宣言方法や繰り返しの記述方法、プログラムの開始位置などが異なります。
+    </p>
+
+    <div class="note">
+        <strong>覚えておこう</strong><br>
+        プログラミング言語が異なっても、実現できる処理が同じであれば、
+        最終的な結果は同じにできます。違うのは、その処理を記述する方法や
+        開発・実行環境などです。
+    </div>
+</section>
+
+<!-- 06 -->
+<section class="chapter" id="syntax">
+    <div class="chapter-heading">
+        <div class="chapter-number">06</div>
+        <h2>プログラムの基本構造</h2>
+    </div>
+
+    <p class="lead">
+        多くのプログラミング言語には、共通する基本的な考え方があります。
+        ここでは代表的な構造を紹介します。
+    </p>
+
+    <h3>① 変数</h3>
+
+    <p>
+        変数とは、数値や文字列などのデータを保存しておくための仕組みです。
+        データに名前を付けて管理できます。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>name = "Taro"
+age = 20
+
+print(name)
+print(age)</code></pre>
+
+    <p>
+        この例では、nameという変数に文字列を、ageという変数に数値を保存しています。
+    </p>
+
+    <h3>② データ型</h3>
+
+    <p>
+        データ型とは、データの種類を表すものです。
+        例えば、数値と文字列では扱い方が異なります。
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>データ型</th><th>内容</th><th>例</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>整数</td><td>小数点を含まない数値</td><td><code>10</code></td></tr>
+                <tr><td>浮動小数点数</td><td>小数を含む数値</td><td><code>3.14</code></td></tr>
+                <tr><td>文字列</td><td>文字の並び</td><td><code>"Hello"</code></td></tr>
+                <tr><td>真偽値</td><td>真か偽か</td><td><code>True</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>③ 条件分岐</h3>
+
+    <p>
+        条件分岐とは、条件に応じて実行する処理を変更する仕組みです。
+        代表的な命令にif文があります。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>age = 20
+
+if age >= 18:
+    print("成人です")
+else:
+    print("未成年です")</code></pre>
+
+    <h3>④ 繰り返し処理</h3>
+
+    <p>
+        同じ処理を何度も実行するための仕組みです。
+        for文やwhile文などが利用されます。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>for i in range(5):
+    print(i)</code></pre>
+
+    <p>このプログラムは0から4までの数値を順番に表示します。</p>
+
+    <h3>⑤ 関数</h3>
+
+    <p>
+        関数とは、特定の処理をひとまとめにして、必要なときに呼び出せる仕組みです。
+        同じ処理を何度も書く必要がなくなります。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>def add(a, b):
+    return a + b
+
+result = add(3, 5)
+print(result)</code></pre>
+
+    <p>
+        addという関数に3と5を渡すと、合計の8が返されます。
+    </p>
+
+    <h3>⑥ コメント</h3>
+
+    <p>
+        コメントとは、プログラムの説明などを記述するためのものです。
+        原則として、プログラムの実行には影響しません。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code># 2つの数値を足し合わせる
+a = 3
+b = 5
+
+result = a + b  # 合計を計算する</code></pre>
+
+    <div class="summary">
+        <h3>基本構造を理解しよう</h3>
+        <ul>
+            <li>変数：データを保存する</li>
+            <li>データ型：データの種類を表す</li>
+            <li>条件分岐：条件によって処理を変える</li>
+            <li>繰り返し：同じ処理を何度も実行する</li>
+            <li>関数：処理をまとめて再利用する</li>
+            <li>コメント：プログラムの説明を書く</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 07 -->
+<section class="chapter" id="execution">
+    <div class="chapter-heading">
+        <div class="chapter-number">07</div>
+        <h2>コンパイラとインタプリタ</h2>
+    </div>
+
+    <p class="lead">
+        プログラミング言語で書いたソースコードを、どのように実行するのか。
+        その代表的な仕組みがコンパイルとインタプリタです。
+    </p>
+
+    <h3>コンパイラとは？</h3>
+
+    <p>
+        コンパイラとは、プログラミング言語で書かれたソースコードを、
+        別の形式のコードに変換するプログラムです。
+        ネイティブコードを生成するコンパイラの場合、CPUが直接実行できる機械語などに変換します。
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            ソースコード
+            <small>例：C言語</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            コンパイラ
+            <small>翻訳する</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            実行ファイル
+            <small>機械語など</small>
+        </div>
+    </div>
+
+    <p>
+        例えばC言語では、gccなどのコンパイラを利用して実行ファイルを作成できます。
+    </p>
+
+    <span class="code-label">ターミナル</span>
+    <pre><code>gcc main.c -o main
+./main</code></pre>
+
+    <p>
+        1行目でC言語のソースコードをコンパイルし、
+        2行目で生成された実行ファイルを実行しています。
+    </p>
+
+    <h3>インタプリタとは？</h3>
+
+    <p>
+        インタプリタは、プログラムを読み取りながら処理を実行するソフトウェアです。
+        ソースコードを事前に独立したネイティブ実行ファイルに変換せずに実行する方式などがあります。
+    </p>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            ソースコード
+            <small>例：Python</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            インタプリタ
+            <small>読み取って処理する</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            実行結果
+            <small>画面表示など</small>
+        </div>
+    </div>
+
+    <span class="code-label">ターミナル</span>
+    <pre><code>python main.py</code></pre>
+
+    <h3>コンパイラとインタプリタの違い</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>比較項目</th><th>コンパイル方式</th><th>インタプリタ方式</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>基本的な流れ</td><td>事前に変換してから実行</td><td>実行環境が読み取りながら処理</td></tr>
+                <tr><td>エラー発見</td><td>コンパイル時に検出できる</td><td>実行時に発見されるものもある</td></tr>
+                <tr><td>実行形式</td><td>実行ファイルなどを生成する場合が多い</td><td>実行環境が必要な場合が多い</td></tr>
+                <tr><td>代表例</td><td>C、C++、Rust</td><td>Python、Rubyなど</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="warning">
+        実際には、コンパイラとインタプリタの区別は必ずしも単純ではありません。
+        Pythonは通常、ソースコードをバイトコードに変換してから仮想マシンで実行します。
+        Javaもソースコードをバイトコードに変換し、JVM上で実行します。
+        JavaScriptエンジンにもJITコンパイルなどの仕組みがあります。
+    </div>
+
+    <h3>JITコンパイルとは？</h3>
+
+    <p>
+        JIT（Just-In-Time）コンパイルとは、プログラムの実行中に、
+        必要な部分を機械語などに変換する仕組みです。
+    </p>
+
+    <p>
+        例えばJavaのJVMでは、実行頻度の高い部分を機械語に変換することで、
+        実行速度を向上させることがあります。
+    </p>
+
+    <div class="note">
+        <strong>覚えておこう</strong><br>
+        「コンパイルする言語」と「インタプリタで動く言語」という区分は、
+        学習上の目安として便利ですが、実際の実行環境はより複雑です。
+    </div>
+</section>
+
+<!-- 08 -->
+<section class="chapter" id="tools">
+    <div class="chapter-heading">
+        <div class="chapter-number">08</div>
+        <h2>ライブラリとフレームワーク</h2>
+    </div>
+
+    <p class="lead">
+        プログラムをすべて自分で作る必要はありません。
+        既存の便利な機能を利用することで、開発を効率化できます。
+    </p>
+
+    <h3>ライブラリとは？</h3>
+
+    <p>
+        ライブラリとは、よく使われる機能をまとめたプログラムの集まりです。
+        必要な機能を呼び出すことで、複雑な処理を簡単に利用できます。
+    </p>
+
+    <span class="code-label">Python</span>
+    <pre><code>import random
+
+number = random.randint(1, 10)
+
+print(number)</code></pre>
+
+    <p>
+        この例ではrandomという標準ライブラリを利用しています。
+        randint関数を使うことで、1から10までのランダムな整数を簡単に生成できます。
+    </p>
+
+    <h3>フレームワークとは？</h3>
+
+    <p>
+        フレームワークとは、アプリケーションを開発するための基本的な構造や仕組みを
+        提供するものです。
+        開発者は、その構造に従って必要な機能を実装します。
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>ライブラリ</h3>
+            <p>
+                必要な機能を開発者が選んで呼び出します。
+                どのタイミングで利用するかは、基本的に開発者が決めます。
+            </p>
+        </div>
+        <div class="card">
+            <h3>フレームワーク</h3>
+            <p>
+                あらかじめ用意された構造に沿って開発します。
+                フレームワーク側が処理の流れを管理する場合があります。
+            </p>
+        </div>
+    </div>
+
+    <h3>代表的なライブラリ・フレームワーク</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>言語</th><th>名前</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Python</td><td>NumPy</td><td>数値計算</td></tr>
+                <tr><td>Python</td><td>pandas</td><td>データ分析</td></tr>
+                <tr><td>Python</td><td>PyTorch</td><td>機械学習・深層学習</td></tr>
+                <tr><td>Python</td><td>Django</td><td>Webアプリ開発</td></tr>
+                <tr><td>JavaScript</td><td>React</td><td>ユーザーインターフェース構築</td></tr>
+                <tr><td>JavaScript</td><td>Express</td><td>Webサーバー開発</td></tr>
+                <tr><td>Ruby</td><td>Ruby on Rails</td><td>Webアプリ開発</td></tr>
+                <tr><td>C#</td><td>Unity</td><td>ゲーム開発</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">
+        <strong>ポイント</strong><br>
+        プログラミング言語を学ぶことと、その言語のライブラリやフレームワークを学ぶことは
+        別の段階です。まずは言語の基本を理解し、その後で必要な道具を覚えていくとよいでしょう。
+    </div>
+</section>
+
+<!-- 09 -->
+<section class="chapter" id="selection">
+    <div class="chapter-heading">
+        <div class="chapter-number">09</div>
+        <h2>プログラミング言語の選び方</h2>
+    </div>
+
+    <p class="lead">
+        どのプログラミング言語を学ぶべきかは、作りたいものによって変わります。
+    </p>
+
+    <h3>目的から選ぶ</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>作りたいもの</th><th>おすすめの言語</th><th>理由</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>AI・機械学習</td><td>Python</td><td>関連ライブラリが豊富</td></tr>
+                <tr><td>Webサイト</td><td>HTML・CSS・JavaScript</td><td>Webの基本技術</td></tr>
+                <tr><td>Webサービス</td><td>JavaScript・TypeScript・Python・Rubyなど</td><td>用途に応じた開発環境が豊富</td></tr>
+                <tr><td>ゲーム</td><td>C#・C++</td><td>UnityやUnreal Engineなどで利用</td></tr>
+                <tr><td>スマートフォンアプリ</td><td>Kotlin・Swift</td><td>Android・iOSの開発に適する</td></tr>
+                <tr><td>OS・組み込み</td><td>C・C++・Rust</td><td>ハードウェアに近い制御が可能</td></tr>
+                <tr><td>高速な計算処理</td><td>C・C++・Rust</td><td>性能を重視した開発が可能</td></tr>
+                <tr><td>サーバー・クラウド</td><td>Go・Java・Pythonなど</td><td>サーバー開発の環境が充実</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>初学者は何から学ぶべき？</h3>
+
+    <p>
+        初めてプログラミングを学ぶ場合は、目的だけでなく、
+        文法の理解しやすさや学習環境も考慮するとよいでしょう。
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Pythonから始める</h3>
+            <p>
+                文法が比較的シンプルで、プログラミングの基本概念を学びやすい言語です。
+                AIやデータ分析にもつながります。
+            </p>
+        </div>
+        <div class="card">
+            <h3>Cから始める</h3>
+            <p>
+                変数や条件分岐などの基本に加え、メモリやコンピュータの仕組みを深く理解できます。
+                システム開発に興味がある人にも向いています。
+            </p>
+        </div>
+        <div class="card">
+            <h3>JavaScriptから始める</h3>
+            <p>
+                Webブラウザ上ですぐに動作を確認でき、Webサイトに動きを付けるなど、
+                成果を視覚的に確認しやすい言語です。
+            </p>
+        </div>
+        <div class="card">
+            <h3>Javaから始める</h3>
+            <p>
+                型やクラスなどの概念を学びながら、
+                大規模なアプリケーション開発の基礎を身に付けられます。
+            </p>
+        </div>
+    </div>
+
+    <h3>一つの言語を学べば十分？</h3>
+
+    <p>
+        プログラミング言語は一つだけを学べばよいわけではありません。
+        しかし、最初から複数の言語を同時に学ぶ必要もありません。
+    </p>
+
+    <p>
+        まずは一つの言語を使って、変数、条件分岐、繰り返し、関数などの
+        基本的な考え方を身に付けましょう。
+        これらの概念は、多くのプログラミング言語に共通しています。
+    </p>
+
+    <div class="note">
+        <strong>重要なのは言語の暗記ではない</strong><br>
+        プログラミングで重要なのは、問題を整理し、
+        どのような手順で解決するかを考える力です。
+        言語の文法は、その考えをコンピュータに伝えるための手段です。
+    </div>
+</section>
+
+<!-- 10 -->
+<section class="chapter" id="summary">
+    <div class="chapter-heading">
+        <div class="chapter-number">10</div>
+        <h2>まとめ</h2>
+    </div>
+
+    <p class="lead">
+        今回学んだ内容を振り返ってみましょう。
+    </p>
+
+    <div class="summary">
+        <h3>このページで学んだこと</h3>
+        <ol>
+            <li>プログラミング言語は、コンピュータに命令を伝えるための言語である。</li>
+            <li>コンピュータは最終的に機械語の命令を実行する。</li>
+            <li>プログラミング言語は、コンピュータの発展とともに進化してきた。</li>
+            <li>言語にはそれぞれ得意な用途や特徴がある。</li>
+            <li>変数、条件分岐、繰り返し、関数などが基本的な構造である。</li>
+            <li>コンパイラやインタプリタが、プログラムの変換や実行を担う。</li>
+            <li>ライブラリやフレームワークを利用すると開発を効率化できる。</li>
+            <li>言語を選ぶときは、作りたいものや目的を考えることが重要である。</li>
+        </ol>
+    </div>
+
+    <h3>次に学ぶなら？</h3>
+
+    <p>
+        プログラミング言語の基本を理解したら、実際にプログラムを書いてみましょう。
+        最初は簡単な計算や文字の表示から始め、徐々に複雑なプログラムに挑戦するとよいでしょう。
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>プログラミングの基礎</h3>
+            <p>変数、条件分岐、繰り返し、関数を実際に使ってみる。</p>
+        </div>
+        <div class="card">
+            <h3>アルゴリズム</h3>
+            <p>問題を解決するための手順や効率的な処理方法を学ぶ。</p>
+        </div>
+        <div class="card">
+            <h3>データ構造</h3>
+            <p>配列、リスト、スタック、キュー、木構造などを学ぶ。</p>
+        </div>
+        <div class="card">
+            <h3>コンピュータの仕組み</h3>
+            <p>CPU、メモリ、OS、機械語などの内部構造を学ぶ。</p>
+        </div>
+    </div>
+</section>
+
+<!-- COLUMN -->
+<section class="column" id="machine">
+
+    <div class="column-label">SPECIAL COLUMN</div>
+    <h2>コラム：機械語とアセンブリ言語</h2>
+
+    <p>
+        ここまで、プログラミング言語を使ってコンピュータに命令を伝える仕組みを
+        学んできました。最後に、コンピュータが直接実行する命令について、
+        もう少し詳しく見ていきましょう。
+    </p>
+
+    <h3>機械語とは？</h3>
+
+    <p>
+        機械語とは、CPUが直接実行できる命令を表現したものです。
+        0と1のビット列によって命令やデータが表現されます。
+    </p>
+
+    <p>
+        例えば、CPUには次のような処理を行う命令があります。
+    </p>
+
+    <ul>
+        <li>数値を足し算する</li>
+        <li>数値を引き算する</li>
+        <li>メモリからデータを読み込む</li>
+        <li>メモリにデータを書き込む</li>
+        <li>別の場所に処理を移す</li>
+    </ul>
+
+    <p>
+        CPUは、このような命令を順番に実行することで、
+        複雑なプログラムを動かしています。
+    </p>
+
+    <div class="note">
+        <strong>補足：CPUによって機械語は異なる</strong><br>
+        機械語の命令形式はCPUの命令セットアーキテクチャ（ISA）によって異なります。
+        例えばx86-64とARM64では、命令の表現方法や種類が異なります。
+        そのため、あるCPU向けに作成された実行ファイルが、
+        別のCPUでそのまま実行できるとは限りません。
+    </div>
+
+    <h3>アセンブリ言語とは？</h3>
+
+    <p>
+        機械語は0と1で構成されているため、人間が直接読み書きするのは困難です。
+        そこで、機械語の命令を人間が理解しやすい記号で表現したものが
+        アセンブリ言語です。
+    </p>
+
+    <p>
+        アセンブリ言語では、機械語の命令に対応する記号を利用します。
+        例えば、次のようなものがあります。
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>命令</th><th>意味</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>MOV</td><td>データを移動する</td></tr>
+                <tr><td>ADD</td><td>足し算する</td></tr>
+                <tr><td>SUB</td><td>引き算する</td></tr>
+                <tr><td>CMP</td><td>値を比較する</td></tr>
+                <tr><td>JMP</td><td>指定した場所に処理を移す</td></tr>
+                <tr><td>CALL</td><td>関数などを呼び出す</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>アセンブリ言語の例</h3>
+
+    <p>
+        ここでは、x86-64のアセンブリ言語の一例を紹介します。
+        Intel形式の記法を使用しています。
+    </p>
+
+    <span class="code-label">x86-64 Assembly</span>
+    <pre><code>mov eax, 10
+mov ebx, 20
+add eax, ebx</code></pre>
+
+    <p>このプログラムでは、次の処理を行っています。</p>
+
+    <ol>
+        <li><code>mov eax, 10</code>：EAXレジスタに10を格納する。</li>
+        <li><code>mov ebx, 20</code>：EBXレジスタに20を格納する。</li>
+        <li><code>add eax, ebx</code>：EAXとEBXの値を足し、その結果をEAXに格納する。</li>
+    </ol>
+
+    <p>
+        実行後、EAXには30が格納されています。
+        このように、アセンブリ言語ではCPU内部のレジスタなどを直接操作できます。
+    </p>
+
+    <h3>レジスタとは？</h3>
+
+    <p>
+        レジスタとは、CPU内部にある非常に高速な記憶領域です。
+        演算に使用する数値や、処理に必要な情報などを一時的に保存します。
+    </p>
+
+    <p>
+        先ほどの例に登場したEAXやEBXもレジスタです。
+        CPUの種類によってレジスタの名称や構成は異なります。
+    </p>
+
+    <h3>アセンブリ言語と機械語の関係</h3>
+
+    <div class="diagram">
+        <div class="diagram-box">
+            アセンブリ言語
+            <small>MOV、ADDなどの記号</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            アセンブラ
+            <small>機械語に変換</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="diagram-box">
+            機械語
+            <small>CPUが実行する命令</small>
+        </div>
+    </div>
+
+    <p>
+        アセンブリ言語を機械語に変換するプログラムをアセンブラと呼びます。
+        コンパイラが生成したアセンブリコードを、さらにアセンブラで機械語に変換する
+        開発手順もあります。
+    </p>
+
+    <h3>なぜアセンブリ言語を学ぶのか？</h3>
+
+    <p>
+        現代では、多くのプログラムがCやPythonなどの高級言語で開発されています。
+        それでもアセンブリ言語には重要な役割があります。
+    </p>
+
+    <ul>
+        <li>CPUがどのように命令を実行しているか理解できる。</li>
+        <li>コンパイラが生成したコードを確認できる。</li>
+        <li>処理速度やメモリ使用量を細かく分析できる。</li>
+        <li>OSや組み込みシステムなどの低レベル開発に役立つ。</li>
+        <li>コンピュータアーキテクチャの理解につながる。</li>
+    </ul>
+
+    <div class="note">
+        <strong>最後に</strong><br>
+        プログラミング言語は、人間がコンピュータを扱いやすくするために
+        発展してきました。しかし、その裏側ではCPUが機械語を実行しています。
+        高級言語から機械語までのつながりを理解することは、
+        コンピュータを深く理解するための第一歩です。
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    <p>PROGRAMMING GUIDE</p>
+    <p>プログラミング言語入門 - 初心者向け解説資料</p>
+    <p>本資料は学習を目的として作成されています。</p>
+</footer>
+
+</main>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+const menuButton = document.getElementById("menuButton");
+
+menuButton.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+});
+
+// 目次をクリックしたら、スマートフォンではサイドバーを閉じる
+document.querySelectorAll(".sidebar a").forEach(link => {
+    link.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+    });
+});
+
+// 現在表示している章に応じて目次を強調する
+const sections = document.querySelectorAll(".chapter, .column");
+const links = document.querySelectorAll(".sidebar a");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            links.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+            });
+        }
+    });
+}, {
+    rootMargin: "-20% 0px -70% 0px"
+});
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
